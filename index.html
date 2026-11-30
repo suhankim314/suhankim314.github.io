@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suhan Kim</title>
+<meta name="description" content="Suhan Kim: insect-scale flying robots, soft artificial muscles, bio-inspired sensors and the fabrication processes behind them.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232343e0'/%3E%3Cg transform='translate(32 32) scale(.78)'%3E%3Cg transform='rotate(45)'%3E%3Cpath d='M0 -13 C-6 -18 -7.5 -31 0 -35 C7.5 -31 6 -18 0 -13Z' fill='%23ffffff' fill-opacity='.35' stroke='%23ffffff' stroke-width='2.2'/%3E%3Crect x='-4' y='-14' width='8' height='8' rx='2' fill='%23ffffff'/%3E%3C/g%3E%3Cg transform='rotate(135)'%3E%3Cpath d='M0 -13 C-6 -18 -7.5 -31 0 -35 C7.5 -31 6 -18 0 -13Z' fill='%23ffffff' fill-opacity='.35' stroke='%23ffffff' stroke-width='2.2'/%3E%3Crect x='-4' y='-14' width='8' height='8' rx='2' fill='%23ffffff'/%3E%3C/g%3E%3Cg transform='rotate(225)'%3E%3Cpath d='M0 -13 C-6 -18 -7.5 -31 0 -35 C7.5 -31 6 -18 0 -13Z' fill='%23ffffff' fill-opacity='.35' stroke='%23ffffff' stroke-width='2.2'/%3E%3Crect x='-4' y='-14' width='8' height='8' rx='2' fill='%23ffffff'/%3E%3C/g%3E%3Cg transform='rotate(315)'%3E%3Cpath d='M0 -13 C-6 -18 -7.5 -31 0 -35 C7.5 -31 6 -18 0 -13Z' fill='%23ffffff' fill-opacity='.35' stroke='%23ffffff' stroke-width='2.2'/%3E%3Crect x='-4' y='-14' width='8' height='8' rx='2' fill='%23ffffff'/%3E%3C/g%3E%3Crect x='-7' y='-7' width='14' height='14' rx='3' fill='%23ffffff'/%3E%3C/g%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Suhan Kim">
+<meta property="og:description" content="Insect-scale flying robots, soft artificial muscles and bio-inspired sensors. Postdoctoral Scholar, Stanford University.">
+<meta property="og:image" content="https://suhankim.com/og.jpg">
+<meta property="og:url" content="https://suhankim.com/">
+<link rel="canonical" href="https://suhankim.com/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="artifact-thumbnail" href="og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  academic homepage for a robotics researcher: confident, precise, airy
+   IDEA   the lab's flight arena: a dark high-speed camera frame opens the page, then a clean lab notebook
+   PICTURE the real robot doing a double body flip in slow motion, full bleed; the M-I-T tracking flight in Research
+   COLOUR black arena, white page, near-black ink, cobalt for links and years, lime for calls to action
+   TYPE   Archivo 800 display + Archivo text
+   LAYOUT name bottom-left over the video; wide two-column bands below; phone stacks with video on top */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1014);--ink:light-dark(#111318,#eef0f5);--mute:light-dark(#555b67,#a3a9b6);--line:light-dark(#e2e5eb,#262b35);--co:light-dark(#2343e0,#1b2fae);--co-ink:light-dark(#2343e0,#93a6ff);--soft:light-dark(#eef1ff,#161b2e);--lime:#d9ff3d}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+img,video{max-width:100%}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.2vw,48px)}
+h3{font-size:21px;line-height:1.2}
+p{margin:0 0 1em}
+.mute{color:var(--mute)}
+
+nav.top{position:sticky;top:0;z-index:5;background:#08090c;color:#fff;padding:0 max(5vw,16px);border-bottom:1px solid #1d2029}
+nav.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;flex-wrap:wrap}
+nav.top .me{font-weight:800;text-decoration:none;font-size:18px}
+nav.top ul{display:flex;gap:2px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav.top ul a{display:inline-block;padding:10px 11px;border-radius:8px;text-decoration:none;font-weight:500;font-size:15px}
+nav.top ul a:hover,nav.top ul a:focus-visible{background:rgba(255,255,255,.12);outline:none}
+
+.hero{position:relative;background:#000;color:#fff;min-height:min(86svh,820px);display:grid;align-items:end;overflow:hidden}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 30%}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.3) 46%,rgba(0,0,0,0) 72%),linear-gradient(0deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 45%)}
+.hero .band{position:relative;width:100%}
+.hero-in{max-width:620px}
+.hero h1{font-size:clamp(56px,8.6vw,108px);line-height:.95}
+.hero .role{font-size:19px;margin:14px 0 18px;color:#d8dbe3}
+.hero .lede{font-size:clamp(19px,1.8vw,22px);line-height:1.4;margin-bottom:22px}
+.vcap{position:absolute;right:max(5vw,16px);bottom:18px;margin:0;font-size:13px;color:#b9bdc8;max-width:280px;text-align:right}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid rgba(255,255,255,.7);color:#fff}
+.btn.solid{background:var(--lime);color:#111;border-color:var(--lime)}
+.btn:hover{background:#fff;color:#111;border-color:#fff}
+.btn:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,5vw,80px);align-items:start}
+.vision{font-size:clamp(21px,2.2vw,27px);line-height:1.35;font-weight:500;margin:0}
+.vision b{color:var(--co-ink);font-weight:800}
+.feature{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center;margin-top:clamp(32px,4vw,56px);background:#08090c;color:#fff;border-radius:16px;overflow:hidden}
+.feature video{display:block;width:100%;aspect-ratio:1280/576;object-fit:cover;background:#000}
+.feature .txt{padding:24px clamp(20px,3vw,40px) 24px 0}
+.feature h3{font-size:clamp(22px,2.2vw,28px);margin-bottom:10px}
+.feature p{color:#c9cdd6;margin-bottom:10px}
+.feature .src{font-size:14px;color:#9aa0ad}
+.thrusts{display:grid;align-items:start;grid-template-columns:minmax(0,1fr);gap:clamp(28px,3vw,44px) clamp(24px,4vw,56px);margin-top:16px}
+.tjump{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 8px}
+.tjump a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);font-size:15px;font-weight:600;color:var(--co-ink);text-decoration:none}
+.tjump a:hover,.tjump a:focus-visible{background:var(--co);border-color:var(--co);color:#fff;outline:none}
+.tmore{display:none}
+.th{display:block;padding-top:28px;border-top:1px solid var(--line)}
+.thh{display:grid;grid-template-columns:56px minmax(0,1fr);gap:20px;align-items:start}
+.thh svg{width:56px;height:56px;color:var(--co-ink)}
+.thh h3{font-size:24px;margin-bottom:6px}
+.thh p{color:var(--mute);max-width:780px;margin:0}
+.cards{list-style:none;margin:22px 0 0 76px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 24px}
+.cards.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.wip{display:inline-block;font-size:13px;font-weight:600;color:var(--mute);border:1.5px dashed var(--line);border-radius:6px;padding:1px 8px}
+.pc{display:flex;flex-direction:column;min-width:0}
+.pmv{aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#0b0c10;margin-bottom:12px}
+.pmv video{width:100%;height:100%;object-fit:cover;display:block}
+.pmv.ph{background:var(--soft);display:grid;place-items:center}
+.pmv.ph svg{width:64px;height:64px;color:var(--co-ink);opacity:.55}
+.pmv.ph svg.illo{width:100%;height:100%;opacity:1;padding:4%}
+.pc h4{margin:0 0 4px;font-size:17px;font-weight:700;letter-spacing:-.01em}
+.pc p{margin:0 0 8px;color:var(--mute);font-size:15px}
+.pc .pl{margin-top:auto}
+.pc .pl a{display:inline-block;margin-right:14px;font-size:14px;font-weight:600;color:var(--co-ink);text-decoration:none}
+.pc .pl a::after{content:" \2192"}
+.pc .pl a:hover{text-decoration:underline;text-underline-offset:3px}
+.th h3{margin-bottom:8px}
+.th p{color:var(--mute);margin-bottom:8px}
+.th .refs{font-size:14px;color:var(--ink)}
+.now{display:inline-block;font-size:13px;font-weight:600;border:1.5px solid var(--co-ink);color:var(--co-ink);border-radius:6px;padding:0 7px;margin-left:8px;vertical-align:3px;letter-spacing:0}
+
+.pubs-band{background:var(--soft)}
+.pubs-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+.pubs-head p{margin:8px 0 0}
+.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px Archivo,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--co);border-color:var(--co);color:#fff}
+.chip:focus-visible,#q:focus-visible{outline:3px solid var(--co-ink);outline-offset:2px}
+#q{min-height:44px;font:16px Archivo,sans-serif;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:min(260px,100%)}
+.sr{position:absolute;left:-9999px}
+.year{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;border-top:1px solid var(--line);padding-top:18px;margin-top:18px}
+.year>h3{font-size:40px;color:var(--co-ink);line-height:1}
+.year ol{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.year li .t{font-weight:600;font-size:17px;line-height:1.35}
+.year li a.pl{text-decoration:none}
+.year li a.pl:hover,.year li a.pl:focus-visible{color:var(--co-ink);text-decoration:underline;text-underline-offset:3px;outline:none}
+.year li .a{color:var(--mute);font-size:15px}
+.year li .v{font-size:15px}
+.tag{display:inline-block;font-size:13px;font-weight:600;border-radius:6px;padding:0 7px;margin-left:6px;white-space:nowrap}
+.tag.sel{border:1.5px solid var(--co-ink);color:var(--co-ink);padding:0 6px}
+.tag.cov{border:1.5px solid currentColor;color:var(--ink);padding:0 6px;font-weight:700}
+.tag.lead{background:var(--co);color:#fff}
+.tag.cf{border:1px solid var(--line);color:var(--mute)}
+.empty{padding:24px 0;color:var(--mute)}
+
+.media{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:clamp(24px,5vw,80px);align-items:start}
+.feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+.fc{display:flex;flex-direction:column;gap:10px;min-height:200px;padding:22px;border-radius:14px;background:var(--soft);text-decoration:none;color:var(--ink);transition:transform .15s,background .15s}
+.fc:hover,.fc:focus-visible{background:var(--co);color:#fff;outline:none;transform:translateY(-2px)}
+.fo{font-size:22px;font-weight:800;letter-spacing:-.01em}
+.ft{font-size:16px;line-height:1.4;flex:1}
+.fd{font-size:14px;opacity:.7}
+.fd::after{content:"  \2192"}
+.more{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);font-size:14px;font-weight:600;color:var(--co-ink)}
+.more::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.morepress{margin-top:24px}
+.morepress>summary{list-style:none;cursor:pointer;display:inline-block}
+.morepress>summary::-webkit-details-marker{display:none}
+.morepress[open] .more{background:var(--co);border-color:var(--co);color:#fff}
+.morepress[open] .more::after{transform:rotate(225deg) translateY(-2px)}
+.morepress .press{margin-top:16px}
+@media (prefers-reduced-motion:reduce){.fc{transition:none}.fc:hover{transform:none}}
+.press{list-style:none;margin:0;padding:0}
+.press li{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:13px 0;border-top:1px solid var(--line)}
+.press .o{font-weight:800;color:var(--co-ink)}
+.press .t{font-weight:600;font-size:17px;line-height:1.35}
+.press a.t{text-decoration:none}
+.press a.t:hover,.press a.t:focus-visible{text-decoration:underline;text-underline-offset:3px;outline:none}
+.press .d{color:var(--mute);font-size:14px;white-space:nowrap}
+
+.about{display:grid;grid-template-columns:300px minmax(0,1fr);align-items:center;gap:clamp(28px,5vw,80px);align-items:start}
+.portrait{display:block;width:100%;max-width:300px;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:14px}
+.bio{font-size:clamp(18px,1.6vw,20px);line-height:1.5;max-width:720px}
+.about h2{margin-bottom:18px}
+.facts{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:12px 40px}
+.facts li{display:flex;align-items:baseline;gap:10px}
+.facts b{font-size:clamp(34px,3.4vw,44px);font-weight:800;line-height:1;color:var(--co-ink)}
+.facts span{font-size:15px;color:var(--mute)}
+.tl{list-style:none;margin:28px 0 0;padding:0}
+.tl li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.tl b{font-size:15px;color:var(--co-ink);white-space:nowrap}
+.tl span{display:block;font-weight:600}
+.tl small{display:block;color:var(--mute);font-size:14px;font-weight:400}
+
+.cv-band{background:var(--soft)}
+.cols{columns:3 280px;column-gap:clamp(24px,3vw,40px);gap:clamp(24px,3vw,40px);margin-top:28px}
+.cols>div{break-inside:avoid;margin-bottom:40px}
+.cols h3{font-size:19px;padding-bottom:10px;border-bottom:2px solid var(--co-ink);margin-bottom:6px}
+.cols ul{list-style:none;margin:0;padding:0}
+.cols li{padding:9px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.45}
+.cols li i{font-style:normal;color:var(--mute);font-size:14px;display:block}
+
+.contact{background:#08090c;color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end}
+.contact address{font-style:normal;font-size:18px;line-height:1.5;color:#b9bdc8}
+.contact .mail{font-size:clamp(22px,2.4vw,30px);font-weight:800;color:#fff;text-decoration:none;overflow-wrap:anywhere}
+.contact .mail:hover{text-decoration:underline}
+.contact .btns{margin-top:18px}
+footer{font-size:14px;color:#8a8f9b;background:#08090c;border-top:1px solid #1d2029;padding:20px max(5vw,16px)}
+
+
+@media (max-width:900px){
+.intro,.about,.contact .wrap,.feature{grid-template-columns:minmax(0,1fr)}
+.feat{grid-template-columns:repeat(2,minmax(0,1fr))}
+.feature .txt{padding:0 20px 22px}
+.thrusts{grid-template-columns:minmax(0,1fr)}
+.cards,.cards.c4{margin-left:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+.portrait{max-width:220px}
+}
+@media (max-width:600px){
+nav.top .wrap{flex-wrap:nowrap}
+nav.top ul{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent)}
+nav.top ul::-webkit-scrollbar{display:none}
+nav.top ul li{flex:none}
+nav.top ul{flex:1;justify-content:flex-start;margin-left:8px}
+.feat{grid-template-columns:minmax(0,1fr)}
+.fc{min-height:0}
+nav.top ul a{padding:10px 8px;white-space:nowrap}
+nav.top .me{flex:none;font-size:17px}
+.hero{min-height:auto;display:block}
+.hero video{position:relative;display:block;height:56vw;min-height:240px;object-position:64% 30%}
+.shade{display:none}
+.hero .band{padding-top:22px}
+.vcap{position:static;text-align:left;max-width:none;padding:0 16px 22px}
+.year{grid-template-columns:minmax(0,1fr);gap:10px}
+.year>h3{font-size:30px}
+.tmore{display:inline-flex;align-items:center;gap:8px;margin-top:12px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--co-ink);font:600 15px Archivo,sans-serif;cursor:pointer}
+.tmore::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+.th.open .tmore{background:var(--co);border-color:var(--co);color:#fff}
+.th.open .tmore::after{transform:rotate(225deg) translateY(-2px)}
+.th:not(.open) .cards{display:none}
+.tjump{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.tjump a{flex:none}
+.thh{grid-template-columns:44px minmax(0,1fr);gap:14px}
+.thh svg{width:44px;height:44px}
+.thh h3{font-size:21px}
+.cards,.cards.c4{grid-template-columns:minmax(0,1fr)}
+.press li{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+.press .t{grid-column:1/-1;grid-row:2}
+
+}
+</style>
+</head>
+<body>
+
+<nav class="top" aria-label="Main">
+  <div class="wrap">
+    <a class="me" href="#top">Suhan Kim</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#media">Media</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <video id="heroVid" autoplay muted loop playsinline preload="auto" poster="hero-flip.jpg" aria-label="An insect-scale flapping-wing robot performing a double body flip, in slow motion">
+    <source src="hero-flip.mp4" type="video/mp4">
+  </video>
+  <div class="shade"></div>
+  <div class="band">
+    <div class="wrap">
+      <div class="hero-in">
+        <h1>Suhan Kim</h1>
+        <p class="role">Postdoctoral Scholar, Stanford University</p>
+        <p class="lede">I build insect-scale flying robots, along with the soft artificial muscles, sensors and fabrication processes that make them work.</p>
+        <div class="btns">
+          <a class="btn solid" href="https://scholar.google.com/citations?user=1yOBNQIAAAAJ&hl=en">Google Scholar</a>
+          <a class="btn" href="Suhan_Kim_CV.pdf">CV</a>
+          <a class="btn" href="#contact">Contact</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="vcap">Double body flip of a sub-gram flapping-wing robot, played at 1/40 speed. <i>Science Robotics</i>, 2025.</p>
+</header>
+
+<main>
+<section class="band" id="about">
+  <div class="wrap about">
+    <img class="portrait" src="portrait.jpg" alt="Portrait of Suhan Kim" width="800" height="1000">
+    <div>
+      <h2>About</h2>
+      <p class="bio">Suhan Kim is a postdoctoral scholar at Stanford University working with Prof. Zhenan Bao. Suhan builds insect-scale flying robots, along with the soft artificial muscles, sensors and fabrication processes that make them fly, and is now developing ultra-lightweight grippers driven by polymer actuators.</p>
+      <p class="bio">Suhan received a PhD in Electrical Engineering and Computer Science from MIT in 2026, advised by Prof. Kevin Chen, with the thesis <i>Insect-Scale Flying Robots Powered by Soft Actuators</i>. Before that, Suhan built whisker-inspired sensors at Carnegie Mellon University and soft multi-touch sensors at Seoul National University.</p>
+      <ol class="tl" aria-label="Education">
+        <li><b>2026–</b><span>Postdoc. Chemical Engineering, Stanford University<small>Bao Group, advisor Prof. Zhenan Bao</small></span></li>
+        <li><b>2021–2026</b><span>PhD. Electrical Engineering and Computer Science, MIT<small>Soft and Micro Robotics Laboratory, advisor Prof. Kevin Chen</small></span></li>
+        <li><b>2018–2020</b><span>MS. Mechanical Engineering, Carnegie Mellon University<small>Micro Robotics Lab, advisor Prof. Sarah Bergbreiter</small></span></li>
+        <li><b>2012–2018</b><span>BS. Mechanical and Aerospace Engineering, Seoul National University<small>Soft Robotics and Bionics Lab, advisor Prof. Yong-Lae Park</small></span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="research">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Research</h2>
+      <p class="vision">Small machines can go where large ones cannot. I work toward <b>scalable micromobility</b> by closing the loop between modeling, design, fabrication and experiment, from the material up to the flying system.</p>
+    </div>
+
+    <figure class="feature" style="margin-inline:0;margin-bottom:clamp(32px,4vw,56px)">
+      <video id="mitVid" muted loop playsinline preload="metadata" poster="mit-tracking.jpg" aria-label="The robot flies a trajectory that spells M-I-T, in real time">
+        <source src="mit-tracking.mp4" type="video/mp4">
+      </video>
+      <figcaption class="txt">
+        <h3>Durable, precise and agile at the insect scale</h3>
+        <p>Here the robot flies a path that spells M-I-T in real time. This design hovers for about 1,000 seconds, more than 100 times longer than earlier insect-scale flappers, and is agile enough for double body flips.</p>
+        <p class="src">Kim &amp; Hsiao et al., <i>Science Robotics</i> 2025</p>
+      </figcaption>
+    </figure>
+
+    <nav class="tjump" aria-label="Research topics"><a href="#topic-1">Aerial robots</a><a href="#topic-2">Artificial muscles</a><a href="#topic-3">Sensing</a><a href="#topic-4">Polymer grippers</a></nav>
+    <div class="thrusts">
+      <article class="th" id="topic-1">
+        <header class="thh"><svg viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(36 36) scale(1.28)"><g transform="rotate(45)"><path d="M0 -13 C-6 -18 -7.5 -31 0 -35 C7.5 -31 6 -18 0 -13Z" fill="currentColor" fill-opacity=".14"/><path d="M0 -14 V-33" stroke-width="1.2"/><rect x="-3.5" y="-14" width="7" height="8" rx="2" fill="currentColor" fill-opacity=".35"/></g><g transform="rotate(135)"><path d="M0 -13 C-6 -18 -7.5 -31 0 -35 C7.5 -31 6 -18 0 -13Z" fill="currentColor" fill-opacity=".14"/><path d="M0 -14 V-33" stroke-width="1.2"/><rect x="-3.5" y="-14" width="7" height="8" rx="2" fill="currentColor" fill-opacity=".35"/></g><g transform="rotate(225)"><path d="M0 -13 C-6 -18 -7.5 -31 0 -35 C7.5 -31 6 -18 0 -13Z" fill="currentColor" fill-opacity=".14"/><path d="M0 -14 V-33" stroke-width="1.2"/><rect x="-3.5" y="-14" width="7" height="8" rx="2" fill="currentColor" fill-opacity=".35"/></g><g transform="rotate(315)"><path d="M0 -13 C-6 -18 -7.5 -31 0 -35 C7.5 -31 6 -18 0 -13Z" fill="currentColor" fill-opacity=".14"/><path d="M0 -14 V-33" stroke-width="1.2"/><rect x="-3.5" y="-14" width="7" height="8" rx="2" fill="currentColor" fill-opacity=".35"/></g><rect x="-6" y="-6" width="12" height="12" rx="3" fill="currentColor" fill-opacity=".25"/><circle r="1.8" fill="currentColor" stroke="none"/></g></svg><div><h3>Insect-scale aerial robots</h3><p>Flapping-wing micro-aerial robots that are durable, precise and agile, and the steps that take them off the tether: onboard sensing, onboard computation and power.</p><button class="tmore" type="button" aria-expanded="false">Show 2 projects</button></div></header>
+        <ol class="cards"><li class="pc"><div class="pmv"><video muted loop playsinline preload="none" poster="flip-zoom.jpg" aria-label="The robot doing a double body flip, at 1/40 speed"><source src="flip-zoom.mp4" type="video/mp4"></video></div><h4>Durable, long-endurance redesign</h4><p>A four-unit, one-wing-per-unit design that hovers for about 1,000 seconds, tracks precise trajectories and performs double body flips.</p><div class="pl"><a href="https://doi.org/10.1126/scirobotics.adp4256">Science Robotics 2025</a></div></li><li class="pc"><div class="pmv" style="background:#fff"><video muted loop playsinline preload="none" poster="autonomy.jpg" aria-label="The robot carrying its own power electronics, onboard sensing and compute, and the scaled robot for autonomy"><source src="autonomy.mp4" type="video/mp4"></video></div><h4>Toward autonomy</h4><p>Taking the robot off the tether: flight with only onboard sensors and a microcontroller, and a 127 mg boost circuit that turns 7.7 V into the 600 V the muscles need.</p><div class="pl"><a href="https://doi.org/10.1126/scirobotics.aeg6618">Science Robotics 2026</a><a href="https://doi.org/10.1109/ICRA48891.2023.10160310">ICRA 2023</a></div></li></ol>
+      </article>
+      <article class="th" id="topic-2">
+        <header class="thh"><svg viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="14" y="10" width="44" height="52" rx="8" fill="currentColor" fill-opacity=".12"/><path d="M14 22 H58 M14 32 H58 M14 42 H58 M14 52 H58"/><path d="M36 2 V10 M36 62 V70" stroke-linecap="round"/></svg><div><h3>Soft artificial muscles</h3><p>Dielectric elastomer actuators that run at lower voltage and for longer, recover from damage by laser-assisted repair, and glow with electroluminescence in flight.</p><button class="tmore" type="button" aria-expanded="false">Show 3 projects</button></div></header>
+        <ol class="cards"><li class="pc"><div class="pmv"><video muted loop playsinline preload="none" poster="hover-lowvolt.jpg" aria-label="The robot hovering on 20-layer, low-voltage actuators"><source src="hover-lowvolt.mp4" type="video/mp4"></video></div><h4>Low-voltage, long-endurance actuators</h4><p>A fabrication process for 20-layer dielectric elastomer actuators that cuts driving voltage by about 75% while carrying 80% more payload.</p><div class="pl"><a href="https://doi.org/10.1002/adma.202106757">Advanced Materials 2022, cover</a></div></li><li class="pc"><div class="pmv"><video muted loop playsinline preload="none" poster="dea-pierced.jpg" aria-label="An artificial muscle pierced by 10 needles keeps actuating"><source src="dea-pierced.mp4" type="video/mp4"></video></div><h4>Damage resilience and laser repair</h4><p>Actuators that isolate defects by self-clearing and laser ablation, so the robot keeps flying after needle punctures, burns and a clipped wing tip.</p><div class="pl"><a href="https://doi.org/10.1126/scirobotics.adf4278">Science Robotics 2023, cover</a></div></li><li class="pc"><div class="pmv"><video muted loop playsinline preload="none" poster="firefly-track.jpg" aria-label="Glowing muscles let a smartphone camera track the robot in 3D, matching motion capture"><source src="firefly-track.mp4" type="video/mp4"></video></div><h4>Electroluminescent muscles (FireFly)</h4><p>Zinc sulfide particles in the top elastomer layer make the muscles glow in flight for low-cost tracking and signaling, adding only 2.5% weight.</p><div class="pl"><a href="https://doi.org/10.1109/LRA.2022.3179486">RA-L 2022</a></div></li></ol>
+      </article>
+      <article class="th" id="topic-3">
+        <header class="thh"><svg viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="16" cy="56" r="8" fill="currentColor" fill-opacity=".12"/><path d="M22 50 C34 36 44 30 66 24"/><path d="M22 54 C38 48 50 48 66 46"/><path d="M18 48 C26 32 30 20 40 6"/></svg><div><h3>Bio-inspired sensing</h3><p>Whisker-inspired sensors for airflow, displacement and moment, single-input single-output stretchable tactile arrays, and 3D printing of conductive elastomers.</p><button class="tmore" type="button" aria-expanded="false">Show 4 projects</button></div></header>
+        <ol class="cards c4"><li class="pc"><div class="pmv"><video muted loop playsinline preload="none" poster="whisker-mag.jpg" aria-label="Deflecting the whisker while the moment is read out live"><source src="whisker-mag.mp4" type="video/mp4"></video></div><h4>Magnetically transduced whiskers</h4><p>A whisker on a planar serpentine spring whose base magnet is read by a low-cost 3D magnetic sensor, measuring angular displacement and moment.</p><div class="pl"><a href="https://ieeexplore.ieee.org/document/8968518">IROS 2019</a></div></li><li class="pc"><div class="pmv"><video muted loop playsinline preload="none" poster="fin-sensor.jpg" aria-label="The fin sensor at rest and deflected by airflow"><source src="fin-sensor.mp4" type="video/mp4"></video></div><h4>Whisker-inspired airflow sensor</h4><p>A fin-shaped whisker on a micro-fabricated spring that reads multi-directional airflow and measured a drone&#x27;s velocity in flight.</p><div class="pl"><a href="https://doi.org/10.1109/IROS45743.2020.9341723">IROS 2020</a></div></li><li class="pc"><div class="pmv"><video muted loop playsinline preload="none" poster="siso-touch.jpg" aria-label="Multi-touch sensing on a soft array read through two wires"><source src="siso-touch.mp4" type="video/mp4"></video></div><h4>Single-input single-output tactile arrays</h4><p>Soft sensing modules tuned as band-pass filters, so a multi-touch array needs only two wires however many modules it has.</p><div class="pl"><a href="https://doi.org/10.1038/s41528-022-00201-8">npj Flex. Electron. 2022</a></div></li><li class="pc"><div class="pmv"><video muted loop playsinline preload="none" poster="cmu-print.jpg" aria-label="A printed conductive elastomer being stretched and twisted"><source src="cmu-print.mp4" type="video/mp4"></video></div><h4>3D-printable conductive elastomers</h4><p>Characterization of DLP-printed carbon-nanotube elastomers and a fully printed capacitive joystick sensor.</p><div class="pl"><a href="https://ieeexplore.ieee.org/document/9116027">RoboSoft 2020, best paper finalist</a></div></li></ol>
+      </article>
+      <article class="th" id="topic-4">
+        <header class="thh"><svg viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="3" y="12" width="66" height="50" rx="8" fill="currentColor" fill-opacity=".08" stroke="none"/><path d="M6 22 Q13 15 20 22 T34 22 T48 22 T62 22 T66 20"/><path d="M6 38 Q13 45 20 38 T34 38 T48 38 T62 38 T66 40"/><path d="M6 54 Q13 47 20 54 T34 54 T48 54 T62 54 T66 52"/><path d="M20 22 V38" stroke-width="1.8"/><path d="M48 22 V38" stroke-width="1.8"/><path d="M34 38 V54" stroke-width="1.8"/><path d="M62 38 V54" stroke-width="1.8"/><circle cx="20" cy="22" r="3.2" fill="currentColor" stroke="none"/><circle cx="20" cy="38" r="3.2" fill="currentColor" stroke="none"/><circle cx="48" cy="22" r="3.2" fill="currentColor" stroke="none"/><circle cx="48" cy="38" r="3.2" fill="currentColor" stroke="none"/><circle cx="34" cy="38" r="3.2" fill="currentColor" stroke="none"/><circle cx="34" cy="54" r="3.2" fill="currentColor" stroke="none"/><circle cx="62" cy="38" r="3.2" fill="currentColor" stroke="none"/><circle cx="62" cy="54" r="3.2" fill="currentColor" stroke="none"/></svg><div><h3>Polymer actuators and grippers <span class="now">Current</span></h3><p>At Stanford with Prof. Zhenan Bao: ultra-lightweight grippers driven by high-energy-density polymer actuators, built from two-way shape-memory polymers, from force-displacement analysis to manufacturing and integration with sensors and electronics.</p><button class="tmore" type="button" aria-expanded="false">Show 1 project</button></div></header>
+        <ol class="cards"><li class="pc"><div class="pmv ph illo-wrap"><svg id="grip3d" class="illo" viewBox="0 0 320 200" role="img" aria-label="Illustration of a laminated gripper: heating contracts the polymer strips inside each hinge so the fingers curl around a ball; cooling lets them extend and release. An inset shows the polymer strand melting and contracting when hot and crystallizing and extending when cool."><defs><radialGradient id="gball" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c9cfdb"/></radialGradient></defs></svg></div><h4>Ultra-lightweight polymer grippers</h4><p>Grippers driven by high-energy-density two-way shape-memory polymer actuators: force-displacement analysis, a manufacturing process for the structures, and integration with sensors and electronics.</p><div class="pl"><span class="wip">In progress</span></div></li></ol>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band pubs-band" id="publications">
+  <div class="wrap">
+    <div class="pubs-head">
+      <div>
+        <h2>Publications</h2>
+        <p class="mute" id="pubnote"># marks co-first authors. Full record on <a href="https://scholar.google.com/citations?user=1yOBNQIAAAAJ&hl=en">Google Scholar</a>.</p>
+      </div>
+      <div class="controls">
+        <div class="controls" id="chips" role="group" aria-label="Filter by topic"></div>
+        <label for="q" class="sr">Search publications</label>
+        <input id="q" type="search" placeholder="Search titles, venues, authors" autocomplete="off">
+      </div>
+    </div>
+    <div id="list" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="band" id="media">
+  <div class="wrap">
+    <h2>Media</h2>
+    <div class="feat" id="feat"></div>
+    <details class="morepress">
+      <summary><span class="more" id="presscount">All coverage</span></summary>
+      <ol class="press" id="press"></ol>
+    </details>
+  </div>
+</section>
+
+
+
+<section class="band cv-band" id="honors">
+  <div class="wrap">
+    <h2>Honors, talks and service</h2>
+    <div class="cols">
+      <div>
+        <h3>Fellowships and awards</h3>
+        <ul>
+          <li>Reviewer of the Year, <em>npj Robotics</em><i>2026</i></li>
+          <li>Graduate Student Award, Silver, MRS<i>2025</i></li>
+          <li>Zakhartchenko Fellowship, MIT<i>2024</i></li>
+          <li>MathWorks Engineering Fellowship, MIT<i>2022</i></li>
+          <li>Best Paper Award Finalist, IEEE RoboSoft<i>2020</i></li>
+          <li>ATK-Nick G. Vlahakis Graduate Fellowship, CMU<i>2019</i></li>
+          <li>Outstanding BS Thesis Presentation Award, SNU<i>2018</i></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Invited seminars and talks</h3>
+        <ul>
+          <li>MRS Fall Meeting, oral presentation<i>2025</i></li>
+          <li>HRI Lab, KAIST<i>2025</i></li>
+          <li>IEEE IROS Workshop on Bioinspired and Biohybrid (Cyborg) Systems<i>2025</i></li>
+          <li>Yonsei University, Korea University, UNIST, DGIST, POSTECH and GIST<i>2024</i></li>
+          <li>NT24 Nanotechnology Conference, poster<i>2024</i></li>
+          <li>IEEE ICRA Workshop on Bio-inspired Design, Actuation, and Locomotion<i>2022</i></li>
+          <li>MIT MTL Mini Technical Symposium<i>2022</i></li>
+          <li>Exeter International Symposium on Small-Scale Robots<i>2022</i></li>
+          <li>Oral paper presentations, IEEE IROS and IEEE RoboSoft<i>2019, 2020, 2022</i></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Teaching and mentoring</h3>
+        <ul>
+          <li>Teaching Assistant, 6.7300 Introduction to Modeling and Simulation, MIT<i>Fall 2022, rated 6.8/7, highest among TAs</i></li>
+          <li>Graduate mentor, MIT Summer Research Program<i>2024</i></li>
+          <li>Graduate mentor, MIT UROP<i>2023</i></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Service</h3>
+        <ul>
+          <li>Guest Editor, <em>APL Engineering Physics</em>, special topic on Intelligent Aerial Systems<i>2026</i></li>
+          <li>Journal reviewer: Nature Communications, Science Advances, npj Robotics (Reviewer of the Year 2026), npj Flexible Electronics, IEEE RA-L</li>
+          <li>Conference reviewer: RSS, IEEE ICRA, IEEE IROS, Ubiquitous Robots</li>
+          <li>President, Korean Graduate Student Association, MIT<i>2023–2024</i></li>
+          <li>President, Korean Graduate Student Association, CMU<i>2019–2020</i></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Get in touch</h2>
+      <p style="margin-top:14px;font-size:18px;color:#b9bdc8">For collaborations, talks and student inquiries.</p>
+      <a class="mail" href="mailto:suhank@stanford.edu">suhank@stanford.edu</a>
+    </div>
+    <div>
+      <address>Department of Chemical Engineering<br>Stanford University<br>Stanford, CA 94305</address>
+      <div class="btns">
+        <a class="btn solid" href="https://scholar.google.com/citations?user=1yOBNQIAAAAJ&hl=en">Google Scholar</a>
+        <a class="btn" href="https://www.linkedin.com/in/suhan-kim-313ba1205/">LinkedIn</a>
+        <a class="btn" href="Suhan_Kim_CV.pdf">CV</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">© 2026 Suhan Kim. Videos from Kim, Hsiao et al., <i>Science Robotics</i> 2025.</div></footer>
+
+<script>
+{
+const P=[
+{u:"https://doi.org/10.1126/scirobotics.aeg6618",y:2026,t:"Controlled flight of an insect-scale flapping-wing robot via integrated onboard sensing and computation",a:"YH Hsiao, QP Kieu, Z Guan, S Kim, J Cai, O Matteson, JP How, EF Helbling, Y Chen",v:"Science Robotics",d:"11(120), eaeg6618",k:"aerial"},
+{u:"https://ieeexplore.ieee.org/abstract/document/11669974",y:2026,t:"Achieving thrust enhancement and passive stability in a samara-inspired micro-aerial-vehicle",a:"Z Ren, S Kim, YH Hsiao, Y Chen",v:"IEEE Robotics and Automation Letters",d:"",k:"aerial"},
+{u:"https://doi.org/10.1126/scirobotics.adp4256",f:1,y:2025,t:"Acrobatics at the insect scale: A durable, precise, and agile micro-aerial robot",a:"S Kim#, YH Hsiao#, Z Ren, J Huang, Y Chen",v:"Science Robotics",d:"10(98), eadp4256",k:"aerial",s:1,c:1},
+{u:"https://doi.org/10.1126/sciadv.aea8716",y:2025,t:"Aerobatic maneuvers in insect-scale flapping-wing aerial robots via deep-learned robust tube model predictive control",a:"YH Hsiao, A Tagliabue, O Matteson, S Kim, T Zhao, JP How, Y Chen",v:"Science Advances",d:"11(49), eaea8716",k:"aerial",cv:1},
+{u:"https://doi.org/10.1126/sciadv.adu4474",y:2025,t:"Hybrid locomotion at the insect scale: Combined flying and jumping for enhanced efficiency and versatility",a:"YH Hsiao, S Bai, Z Guan, S Kim, Z Ren, P Chirarattananon, Y Chen",v:"Science Advances",d:"11(15), eadu4474",k:"aerial"},
+{u:"https://doi.org/10.1016/j.nanoen.2024.109602",y:2024,t:"Liftoff of a soft-actuated micro-aerial-robot powered by triboelectric nanogenerators",a:"Y Lee, Z Ren, YH Hsiao, S Kim, WJ Song, C Lee, Y Chen",v:"Nano Energy",d:"126, 109602",k:"muscle"},
+{u:"https://doi.org/10.1002/aisy.202300059",y:2024,t:"Modular and scalable fabrication of insect-scale aerial robots toward demonstrating swarm flights",a:"YH Hsiao, S Kim, S Ceron, Z Ren, Y Chen",v:"Advanced Intelligent Systems",d:"6(2), 2300059",k:"aerial"},
+{u:"https://doi.org/10.1126/scirobotics.adf4278",f:1,y:2023,t:"Laser-assisted failure recovery for dielectric elastomer actuators in aerial robots",a:"S Kim#, YH Hsiao#, Y Lee, W Zhu, Z Ren, F Niroui, Y Chen",v:"Science Robotics",d:"8(76), eadf4278",k:"muscle",s:1,c:1,cv:1},
+{u:"https://doi.org/10.1021/acsnano.2c12458",y:2023,t:"Recent advances in triboelectric nanogenerators: from technological progress to commercial applications",a:"D Choi, Y Lee, ZH Lin, S Cho, M Kim, CK Ao, S Soh, C Sohn, CK Jeong, et al.",v:"ACS Nano",d:"17(12), 11087",k:"other"},
+{u:"https://doi.org/10.1109/ICRA48891.2023.10161547",y:2023,t:"Heading control of a long-endurance insect-scale aerial robot powered by soft artificial muscles",a:"YH Hsiao, S Kim, Z Ren, Y Chen",v:"IEEE ICRA",d:"3376–3382",k:"aerial"},
+{u:"https://doi.org/10.1109/ICRA48891.2023.10160310",y:2023,t:"A lightweight high-voltage boost circuit for soft-actuated micro-aerial-robots",a:"Z Ren, J Yang, S Kim, YH Hsiao, J Lang, Y Chen",v:"IEEE ICRA",d:"3397–3403",k:"muscle"},
+{u:"https://doi.org/10.1002/adma.202106757",f:1,y:2022,t:"A high-lift micro-aerial-robot powered by low-voltage and long-endurance dielectric elastomer actuators",a:"Z Ren#, S Kim#, X Ji, W Zhu, F Niroui, J Kong, Y Chen",v:"Advanced Materials",d:"34(7), 2106757",k:"muscle",s:1,c:1,cv:1},
+{u:"https://doi.org/10.1109/LRA.2022.3179486",f:1,y:2022,t:"FireFly: an insect-scale aerial robot powered by electroluminescent soft artificial muscles",a:"S Kim, YH Hsiao, YF Chen, J Mao, Y Chen",v:"IEEE Robotics and Automation Letters",d:"7(3), 6950–6957",k:"muscle"},
+{u:"https://doi.org/10.1038/s41528-022-00201-8",f:1,y:2022,t:"Single-input single-output multi-touch soft sensor systems using band-pass filters",a:"J Kim#, S Kim#, YL Park",v:"npj Flexible Electronics",d:"6(1), 1–10",k:"sense",c:1},
+{u:"https://doi.org/10.1109/LRA.2021.3062816",y:2021,t:"WhiskSight: A reconfigurable, vision-based, optical whisker sensing array for simultaneous contact, airflow, and inertia stimulus detection",a:"TA Kent, S Kim, G Kornilowicz, W Yuan, MJZ Hartmann, S Bergbreiter",v:"IEEE Robotics and Automation Letters",d:"6(2), 3357–3364",k:"sense"},
+{u:"https://doi.org/10.1109/IROS45743.2020.9341797",y:2020,t:"Touch the wind: Simultaneous airflow, drag and interaction sensing on a multirotor",a:"A Tagliabue, A Paris, S Kim, R Kubicek, S Bergbreiter, JP How",v:"IEEE/RSJ IROS",d:"",k:"sense"},
+{u:"https://doi.org/10.1109/IROS45743.2020.9341723",f:1,y:2020,t:"A whisker-inspired fin sensor for multi-directional airflow sensing",a:"S Kim, R Kubicek, A Paris, A Tagliabue, JP How, S Bergbreiter",v:"IEEE/RSJ IROS",d:"",k:"sense"},
+{u:"https://ieeexplore.ieee.org/document/9116027",f:1,y:2020,t:"Electromechanical characterization of 3D printable conductive elastomer for soft robotics",a:"S Kim, Sukjun Kim, H Majditehran, DK Patel, C Majidi, S Bergbreiter",v:"IEEE RoboSoft",d:"318–324",k:"sense"},
+{u:"https://ieeexplore.ieee.org/document/8968518",f:1,y:2019,t:"A magnetically transduced whisker for angular displacement and moment sensing",a:"S Kim, C Velez, DK Patel, S Bergbreiter",v:"IEEE/RSJ IROS",d:"",k:"sense"}
+];
+const M=[
+["MIT News","Featherweight flying robot carries its own sensors and computers","Nov 2026","https://news.mit.edu/2026/featherweight-flying-robot-carries-its-own-sensors-and-computers-1118"],
+["MIT News","MIT engineers design an aerial microrobot that can fly as fast as a bumblebee","Dec 2025","https://news.mit.edu/2025/mit-engineers-design-aerial-microrobot-fly-like-bumblebee-1203"],
+["Reuters","MIT's Suhan Kim on the challenges of developing the world's smallest drone","Sep 2025",""],
+["CNN","This tiny robot insect could one day pollinate crops","Sep 2025",""],
+["Veritasium","Why Is MIT Making Robot Insects?","Sep 2025","https://www.youtube.com/watch?v=H6q6pYZ9Fho"],
+["MIT News","Hopping gives this tiny robot a leg up","Apr 2025","https://news.mit.edu/2025/hopping-gives-tiny-robot-leg-up-0409"],
+["ChosunBiz","MIT develops miniature flying robot inspired by bees with 1,000 seconds flight time","Jan 2025",""],
+["Reuters","Bug-sized robots could help pollination on future farms","Jan 2025","https://www.reuters.com/video/watch/idRW569423012025RP1/"],
+["CBC","Building a robot bee that could one day pollinate crops","Jan 2025",""],
+["New Scientist","Tiny insect-like robot can flip, loop and hover for up to 15 minutes","Jan 2025","https://www.newscientist.com/article/2464538-tiny-insect-like-robot-can-flip-loop-and-hover-for-up-to-15-minutes/"],
+["MIT News","This fast and agile robotic insect could someday aid in mechanical pollination","Jan 2025","https://news.mit.edu/2025/fast-agile-robotic-insect-could-someday-aid-mechanical-pollination-0115"],
+["MIT News","Resilient bug-sized robots keep flying even after wing damage","Mar 2023","https://news.mit.edu/2023/resilient-bug-sized-robots-wing-damage-0315"],
+["MIT News","MIT's top research stories of 2022","Dec 2022","https://news.mit.edu/2022/top-research-2022-1221"],
+["Popular Science","MIT engineers have created tiny robot lightning bugs","Jun 2022","https://www.popsci.com/technology/mit-creates-firefly-inspired-robot/"],
+["MIT News","Robotic lightning bugs take flight","Jun 2022","https://news.mit.edu/2022/robotic-actuator-fly-0621"],
+["MIT News","Giving bug-like bots a boost","Dec 2021","https://news.mit.edu/2021/micro-robots-artificial-muscles-1216"]
+];
+const F=[["all","All"],["first","First author"],["aerial","Aerial robots"],["muscle","Artificial muscles"],["sense","Sensing"]];
+let f="all";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const chips=document.getElementById("chips"),list=document.getElementById("list"),q=document.getElementById("q");
+chips.innerHTML=F.map(([k,n])=>`<button class="chip" type="button" id="f-${k}" data-k="${k}" aria-pressed="${k===f}">${n}</button>`).join("");
+const render=()=>{
+  const term=q.value.trim().toLowerCase();
+  const rows=P.filter(p=>(f==="all"||(f==="sel"?p.s:f==="first"?p.f:p.k===f))&&(!term||(p.t+" "+p.a+" "+p.v).toLowerCase().includes(term)));
+  if(!rows.length){list.innerHTML='<p class="empty">No papers match. Try another word or topic.</p>';return}
+  const ys=[...new Set(rows.map(p=>p.y))];
+  list.innerHTML=ys.map(y=>`<div class="year"><h3>${y}</h3><ol>${rows.filter(p=>p.y===y).map(p=>`<li><div class="t">${p.u?`<a class="pl" href="${esc(p.u)}">${esc(p.t)}</a>`:esc(p.t)}${p.cv?'<span class="tag cov">Cover</span>':''}</div><div class="a">${esc(p.a).replace(/\bS Kim(#?)/g,"<b>S Kim$1</b>")}</div><div class="v"><i>${esc(p.v)}</i>${p.d?", "+esc(p.d):""}</div></li>`).join("")}</ol></div>`).join("");
+};
+chips.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;f=b.dataset.k;for(const c of chips.children)c.setAttribute("aria-pressed",c.dataset.k===f);render()});
+q.addEventListener("input",render);
+render();
+const FT=["Veritasium","New Scientist","Reuters|Bug-sized","MIT News|This fast"];
+const isF=r=>FT.some(k=>{const [o,t]=k.split("|");return r[0]===o&&(!t||r[1].startsWith(t))});
+document.getElementById("feat").innerHTML=M.filter(isF).map(([o,t,d,u])=>`<a class="fc" href="${esc(u)}"><span class="fo">${esc(o)}</span><span class="ft">${esc(t)}</span><span class="fd">${esc(d)}</span></a>`).join("");
+const RM=M.filter(r=>!isF(r));
+document.getElementById("presscount").textContent=`All coverage (${RM.length} more)`;
+document.getElementById("press").innerHTML=RM.map(([o,t,d,u])=>`<li><span class="o">${esc(o)}</span>${u?`<a class="t" href="${esc(u)}">${esc(t)}</a>`:`<span class="t">${esc(t)}</span>`}<span class="d">${esc(d)}</span></li>`).join("");
+for(const b of document.querySelectorAll(".tmore")){b.addEventListener("click",()=>{const a=b.closest(".th"),o=a.classList.toggle("open");b.setAttribute("aria-expanded",o);const n=a.querySelectorAll(".pc").length;b.textContent=o?"Hide projects":`Show ${n} project${n>1?"s":""}`})}
+for(const a of document.querySelectorAll(".tjump a")){a.addEventListener("click",()=>{const t=document.querySelector(a.getAttribute("href"));if(t&&!t.classList.contains("open")){const b=t.querySelector(".tmore");if(b&&getComputedStyle(b).display!=="none")b.click()}})}
+try{const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;const vio=new IntersectionObserver(es=>{for(const e of es){const v=e.target;if(e.isIntersecting&&!rm){v.play().catch(()=>{})}else{v.pause()}}},{threshold:.35});for(const v of document.querySelectorAll(".pmv video,.feature video"))vio.observe(v)}catch(e){}
+try{
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){for(const v of document.querySelectorAll("video")){v.removeAttribute("autoplay");v.pause()}}
+}catch(e){}
+}
+</script>
+<script>
+{
+const sv=document.getElementById("grip3d");
+if(sv){
+const C=Math.cos(Math.PI/6),S=0.5,NS="http://www.w3.org/2000/svg";
+const LGT=(()=>{const l=[0.35,0.55,1],m=Math.hypot(...l);return l.map(v=>v/m)})();
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const shade=(h,k)=>{const c=hex(h).map(v=>Math.round(Math.min(255,v*k)));return `rgb(${c})`};
+const P={mount:"#e3e4e8",pcb:"#2f7d4f",chip:"#25272b",cf:"#2b2d31",flex:"#e3a43a",smp:"#8fb8f2"};
+const H=56,BX=20,L=20,T=4.5,W=24,R=11;
+const REST=[-18,-22,-26],ACT=[-12,-2,44];
+let sc=1.55,ox=160,oy=40;
+const RA=-38*Math.PI/180,rot=p=>[p[0]*Math.cos(RA)-p[1]*Math.sin(RA),p[0]*Math.sin(RA)+p[1]*Math.cos(RA),p[2]];
+const pr=(x,y,z)=>[ox+(x-y)*C*sc,oy+((x+y)*S-z)*sc];
+function box(o,u,v,a0,a1,b0,b1,w0,w1,col,out){
+ // o origin [x,y,z], u,v unit vectors in xz plane (3D), y axis depth
+ const pt=(a,b,c)=>rot([o[0]+a*u[0]+b*v[0],o[1]+c,o[2]+a*u[2]+b*v[2]]);
+ const k=[[a0,b0,w0],[a1,b0,w0],[a1,b1,w0],[a0,b1,w0],[a0,b0,w1],[a1,b0,w1],[a1,b1,w1],[a0,b1,w1]].map(q=>pt(...q));
+ const F=[[0,3,2,1],[4,5,6,7],[0,1,5,4],[2,3,7,6],[1,2,6,5],[0,4,7,3]];
+ for(const f of F){
+  const q=f.map(i=>k[i]);
+  const e1=q[1].map((v,i)=>v-q[0][i]),e2=q[3].map((v,i)=>v-q[0][i]);
+  let n=[e1[1]*e2[2]-e1[2]*e2[1],e1[2]*e2[0]-e1[0]*e2[2],e1[0]*e2[1]-e1[1]*e2[0]];
+  const m=Math.hypot(...n)||1;n=n.map(v=>v/m);
+  const cen=[0,1,2].map(i=>q.reduce((s,p)=>s+p[i],0)/4);
+  const oc=[0,1,2].map(i=>k.reduce((s,p)=>s+p[i],0)/8);
+  if((cen[0]-oc[0])*n[0]+(cen[1]-oc[1])*n[1]+(cen[2]-oc[2])*n[2]<0)n=n.map(v=>-v);
+  if(n[0]+n[1]+n[2]<=0.001)continue; // faces away from viewer (view dir 1,1,1)
+  const lam=Math.max(0,n[0]*LGT[0]+n[1]*LGT[1]+n[2]*LGT[2]);
+  out.push({d:cen[0]+cen[1]+cen[2],pts:q.map(p=>pr(...p)),fill:shade(col,0.62+0.45*lam)});
+ }
+}
+let heatCol="#8fb8f2";
+const mix=(a,b,k)=>"#"+hex(a).map((v,i)=>Math.round(v+(hex(b)[i]-v)*k).toString(16).padStart(2,"0")).join("");
+function finger(sg,th,lift,out){
+ let j=[sg*-BX,0,H+lift],pu=null,pv=null;
+ th.forEach((a,i)=>{
+  const r=a*Math.PI/180,u=[sg*Math.sin(r),0,-Math.cos(r)],v=[sg*-Math.cos(r),0,-Math.sin(r)];
+  // v points outward (away from the object); the inner face is -v
+  box(j,u,v,i?2.2:0,L-2.2,-T/2,T/2,-W/2,W/2,P.cf,out);
+  if(i){
+   // flexure hinge on the outer face
+   box(j,u,v,-2.6,2.6,T/2-1.2,T/2,-W/2+1,W/2-1,P.flex,out);
+   // polymer actuator on the inner face, anchored to both links; its length follows the hinge angle
+   const AN=6.5,off=T/2+3.6;
+   const A=[j[0]-AN*pu[0]-off*pv[0],0,j[2]-AN*pu[2]-off*pv[2]];
+   const B=[j[0]+AN*u[0]-off*v[0],0,j[2]+AN*u[2]-off*v[2]];
+   const dx=B[0]-A[0],dz=B[2]-A[2],len=Math.hypot(dx,dz)||1,uu=[dx/len,0,dz/len];
+   let vv=[-uu[2],0,uu[0]];const nv=[pv[0]+v[0],pv[2]+v[2]];if(vv[0]*nv[0]+vv[2]*nv[1]<0)vv=vv.map(q=>-q);
+   box(A,uu,vv,-.6,len+.6,-3,0,-W/2+5,W/2-5,heatCol,out);
+   // anchor blocks fixed to each link
+   box(j.map((q,k)=>q-AN*pu[k]),pu,pv,-1.4,1.4,-off-1.2,-T/2,-W/2+3.5,W/2-3.5,P.mount,out);
+   box(j.map((q,k)=>q+AN*u[k]),u,v,-1.4,1.4,-off-1.2,-T/2,-W/2+3.5,W/2-3.5,P.mount,out);
+  }
+  pu=u;pv=v;
+  j=[j[0]+L*u[0],0,j[2]+L*u[2]];
+ });
+}
+function inset(g){
+ const col=mix("#5b8fe0","#e5484d",g),cx=268,cy=92,span=66-26*g,L0=cx-span/2,R0=cx+span/2;
+ let o=`<rect x="224" y="22" width="88" height="152" rx="9" fill="#fff" fill-opacity=".9" stroke="#d3d8e6"/>`;
+ o+=`<text x="232" y="41" font-size="9.5" font-weight="700" fill="#1b1f2a" font-family="Archivo,sans-serif">2W-SMP strand</text>`;
+ o+=`<rect x="${cx-17}" y="${cy-30}" width="34" height="60" rx="4" fill="#5b8fe0" opacity="${(.16*(1-g)).toFixed(3)}"/>`;
+ const rows=[-20,0,20],ph=[0.3,1.7,2.9];
+ rows.forEach((dy,k)=>{
+  const N=56;let d="";
+  for(let i=0;i<=N;i++){const t=i/N,x=L0+(R0-L0)*t;
+   const coil=g*(5.2*Math.sin(t*Math.PI*(5+k)+ph[k])+1.4*Math.sin(t*Math.PI*(9+2*k)+ph[k]*2))*Math.sin(Math.PI*t);
+   const cry=(1-g)*(.9*Math.sin(t*Math.PI*14));
+   d+=(i?"L":"M")+x.toFixed(1)+" "+(cy+dy+coil+cry).toFixed(1);}
+  o+=`<path d="${d}" fill="none" stroke="${col}" stroke-width="1.8" stroke-linejoin="round"/>`;
+ });
+ for(const x of [L0,R0])o+=`<path d="M${x} ${cy-20}V${cy+20}" stroke="#1b1f2a" stroke-width="1.2" stroke-dasharray="2 2"/>`+rows.map(dy=>`<circle cx="${x}" cy="${cy+dy}" r="2.7" fill="#1b1f2a"/>`).join("");
+ o+=`<path d="M${L0} ${cy+34}H${R0}M${L0} ${cy+30}v8M${R0} ${cy+30}v8" stroke="#1b1f2a" stroke-width="1"/>`;
+ o+=`<text x="232" y="144" font-size="10" font-weight="700" fill="${col}" font-family="Archivo,sans-serif">${g>.5?"Heated &gt; Tm":"Cooled"}</text>`;
+ o+=`<text x="232" y="156" font-size="9" fill="#555b67" font-family="Archivo,sans-serif">${g>.5?"melts, contracts":"crystallizes,"}</text>`;
+ o+=`<text x="232" y="167" font-size="9" fill="#555b67" font-family="Archivo,sans-serif">${g>.5?"and bends hinge":"extends"}</text>`;
+ return o;
+}
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+function scene(t){ // t in [0,1)
+ let g,lift;
+ if(t<.12){g=0;lift=0}else if(t<.32){g=ease((t-.12)/.2);lift=0}else if(t<.44){g=1;lift=16*ease((t-.32)/.12)}
+ else if(t<.62){g=1;lift=16}else if(t<.74){g=1;lift=16*(1-ease((t-.62)/.12))}else if(t<.92){g=1-ease((t-.74)/.18);lift=0}else{g=0;lift=0}
+ const th=REST.map((a,i)=>a+(ACT[i]-a)*g);
+ heatCol=mix("#8fb8f2","#e5484d",g);
+ const m=[],fl=[],fr=[];
+ const X=[1,0,0],Z=[0,0,1];
+ box([0,0,H+lift],X,Z,-30,30,0,16,-15,15,P.mount,m);
+ box([0,0,H+lift],X,Z,-26,26,16,17.6,-12,12,P.pcb,m);
+ box([0,0,H+lift],X,Z,-8,4,17.6,20,-5,5,P.chip,m);
+ finger(-1,th,lift,fl);finger(1,th,lift,fr);
+ return {out:[...m,...fl,...fr],m,fl,fr,lift,g};
+}
+// fit view once from both extremes
+(function fit(){let xs=[],ys=[];sc=1;ox=0;oy=0;for(const t of [0,.5]){const {out}=scene(t);out.forEach(f=>f.pts.forEach(p=>{xs.push(p[0]);ys.push(p[1])}))}
+ const [bx0,by0]=pr(-R,-R,0),[bx1,by1]=pr(R,R,0);xs.push(bx0-R,bx1+R);ys.push(by1+6);
+ const w=Math.max(...xs)-Math.min(...xs),h=Math.max(...ys)-Math.min(...ys);sc=Math.min(196/w,178/h);
+ ox=110-sc*(Math.max(...xs)+Math.min(...xs))/2;oy=100-sc*(Math.max(...ys)+Math.min(...ys))/2})();
+const gD=document.createElementNS(NS,"g");sv.appendChild(gD);
+function draw(t){
+ const {m,fl,fr,lift,g}=scene(t);
+ const bz=R+lift*(t>.32&&t<.74?1:0);
+ const [cx,cy]=pr(0,0,bz),[sx,sy]=pr(0,0,0);
+ const sh=`<ellipse cx="${sx}" cy="${sy}" rx="${R*sc*1.25}" ry="${R*sc*.55}" fill="#2343e0" opacity="${.13-.05*Math.min(1,lift/16)}"/>`;
+ const ball={d:0+0+bz,svg:`<circle cx="${cx}" cy="${cy}" r="${R*sc*1.05}" fill="url(#gball)" stroke="#9aa3b5" stroke-width=".8"/>`};
+ const poly=a=>a.sort((p,q)=>p.d-q.d).map(f=>`<polygon points="${f.pts.map(p=>p.map(v=>v.toFixed(1)).join(",")).join(" ")}" fill="${f.fill}" stroke="rgba(0,0,0,.18)" stroke-width=".4" stroke-linejoin="round"/>`).join("");
+ const html=sh+poly(fl)+poly(m)+ball.svg+poly(fr)+inset(g);
+ gD.innerHTML=html;
+}
+let run=false,t0=null;const DUR=5200;
+const rm=(()=>{try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return false}})();
+function loop(ts){if(!run)return;if(t0===null)t0=ts;draw(((ts-t0)%DUR)/DUR);requestAnimationFrame(loop)}
+draw(.5);
+if(!rm){try{new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting&&!run){run=true;t0=null;requestAnimationFrame(loop)}else if(!e.isIntersecting)run=false}},{threshold:.2}).observe(sv)}catch(e){}}
+}
+}
+
+</script>
+</body>
+</html>
