@@ -42,7 +42,8 @@ p{margin:0 0 1em}
 
 nav.top{position:sticky;top:0;z-index:5;background:#08090c;color:#fff;padding:0 max(5vw,16px);border-bottom:1px solid #1d2029}
 nav.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;flex-wrap:wrap}
-nav.top .me{font-weight:800;text-decoration:none;font-size:18px}
+nav.top .me{display:inline-flex;align-items:center;gap:10px;flex:none;font-weight:800;text-decoration:none;font-size:18px}
+nav.top .me .logo{display:block;flex:none;width:28px;height:28px}
 nav.top ul{display:flex;gap:2px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
 nav.top ul a{display:inline-block;padding:10px 11px;border-radius:8px;text-decoration:none;font-weight:500;font-size:15px}
 nav.top ul a:hover,nav.top ul a:focus-visible{background:rgba(255,255,255,.12);outline:none}
@@ -231,7 +232,7 @@ nav.top .me{flex:none;font-size:17px}
 
 <nav class="top" aria-label="Main">
   <div class="wrap">
-    <a class="me" href="#top">Suhan Kim</a>
+    <a class="me" href="#top"><svg class="logo" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#2343e0"/><g transform="translate(32 32) scale(.78)"><g transform="rotate(45)"><path d="M0 -13 C-6 -18 -7.5 -31 0 -35 C7.5 -31 6 -18 0 -13Z" fill="#fff" fill-opacity=".35" stroke="#fff" stroke-width="2.2"/><rect x="-4" y="-14" width="8" height="8" rx="2" fill="#fff"/></g><g transform="rotate(135)"><path d="M0 -13 C-6 -18 -7.5 -31 0 -35 C7.5 -31 6 -18 0 -13Z" fill="#fff" fill-opacity=".35" stroke="#fff" stroke-width="2.2"/><rect x="-4" y="-14" width="8" height="8" rx="2" fill="#fff"/></g><g transform="rotate(225)"><path d="M0 -13 C-6 -18 -7.5 -31 0 -35 C7.5 -31 6 -18 0 -13Z" fill="#fff" fill-opacity=".35" stroke="#fff" stroke-width="2.2"/><rect x="-4" y="-14" width="8" height="8" rx="2" fill="#fff"/></g><g transform="rotate(315)"><path d="M0 -13 C-6 -18 -7.5 -31 0 -35 C7.5 -31 6 -18 0 -13Z" fill="#fff" fill-opacity=".35" stroke="#fff" stroke-width="2.2"/><rect x="-4" y="-14" width="8" height="8" rx="2" fill="#fff"/></g><rect x="-7" y="-7" width="14" height="14" rx="3" fill="#fff"/><circle r="2.6" fill="#2343e0"/></g></svg>Suhan Kim</a>
     <ul>
       <li><a href="#about">About</a></li>
       <li><a href="#research">Research</a></li>
