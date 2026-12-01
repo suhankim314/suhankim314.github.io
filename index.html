@@ -602,7 +602,10 @@ function draw(t){
  const sh=`<ellipse cx="${sx}" cy="${sy}" rx="${R*sc*1.25}" ry="${R*sc*.55}" fill="#2343e0" opacity="${.13-.05*Math.min(1,lift/16)}"/>`;
  const ball={d:0+0+bz,svg:`<circle cx="${cx}" cy="${cy}" r="${R*sc*1.05}" fill="url(#gball)" stroke="#9aa3b5" stroke-width=".8"/>`};
  const poly=a=>a.sort((p,q)=>p.d-q.d).map(f=>`<polygon points="${f.pts.map(p=>p.map(v=>v.toFixed(1)).join(",")).join(" ")}" fill="${f.fill}" stroke="rgba(0,0,0,.18)" stroke-width=".4" stroke-linejoin="round"/>`).join("");
- const html=sh+poly(fl)+poly(m)+ball.svg+poly(fr)+inset(g);
+ const avg=a=>a.reduce((s,f)=>s+f.d,0)/(a.length||1);
+ const [far,near]=avg(fl)<avg(fr)?[fl,fr]:[fr,fl];
+ // the mount sits above both fingers, so it is painted last and hides each finger's root
+ const html=sh+poly(far)+ball.svg+poly(near)+poly(m)+inset(g);
  gD.innerHTML=html;
 }
 let run=false,t0=null;const DUR=5200;
